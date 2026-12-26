@@ -1,0 +1,6 @@
+import { live, siteUrl } from '../lib/site.mjs'
+
+export const dynamic = 'force-static'
+export default () => live
+  ? { rules: { userAgent: '*', allow: '/' }, sitemap: `${siteUrl}/sitemap.xml` }
+  : { rules: { userAgent: '*', disallow: '/' } }

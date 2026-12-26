@@ -1,0 +1,17 @@
+{
+  "name": "tareez-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:live": "LIVE=1 next build",
+    "preview": "python3 -m http.server 3000 --bind 127.0.0.1 --directory out",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
