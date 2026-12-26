@@ -12,7 +12,7 @@ export default function Header({ mark }) {
   const isHere = href => href === '/' ? path === '/' : path.startsWith(href.slice(0, -1))
   return (
     <header onKeyDown={e => e.key === 'Escape' && setOpen(false)}><div className="wrap">
-      <Link className="logo" href="/" aria-label="Tareez home"><span>{mark}</span>Tareez</Link>
+      <Link className="logo" href="/" aria-label="Tareez home"><span>{mark}</span><b>Tareez<small>Dental prosthetics</small></b></Link>
       <button className="menu" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
       <nav id="nav" aria-label="Main" className={open ? 'open' : undefined}>
         {NAV.map(([href, label]) => <Link key={href} href={href} aria-current={isHere(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}

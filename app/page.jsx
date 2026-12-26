@@ -1,6 +1,7 @@
 import Link from 'next/link'
+import Hero from '../components/Hero'
 import Icon from '../components/Icon'
-import { ContactList, Faqs, Photo, ProductRail, Quote, QuoteLink, SectionHead, Steps } from '../components/ui'
+import { ContactList, Faqs, ProductRail, Quote, QuoteLink, SectionHead, Steps } from '../components/ui'
 
 // Wording from the brief. "Quality checks" still needs the laboratory's confirmation (qualityChecks blocks launch until then).
 const WHY = [
@@ -13,15 +14,7 @@ const WHY = [
 
 export default function Home() {
   return <>
-    <section className="hero">
-      <Photo k="lab" className="cover" />
-      <div className="wrap">
-        <p className="pill">For UK dental practices</p>
-        <h1><span>Made to your prescription.</span> <em>Answered for in the UK.</em></h1>
-        <p className="lead">Tareez supplies custom-made dental prosthetics. A partner laboratory in Pakistan makes each one, and we act as UK Responsible Person and importer.</p>
-        <p className="actions"><QuoteLink /><Link className="btn light" href="/products/">View Products</Link></p>
-      </div>
-    </section>
+    <Hero />
 
     <section className="band tint"><div className="wrap">
       <SectionHead title="Why choose" em="Tareez?" />

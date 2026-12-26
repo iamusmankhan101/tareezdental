@@ -19,13 +19,6 @@ export default function Layout({ children }) {
     <html lang="en-GB"><body>
       <noscript><style>{'nav:not(.open){display:flex!important}'}</style></noscript>
       <a className="skip" href="#main">Skip to content</a>
-      <div className="topbar"><div className="wrap">
-        <p>UK Responsible Person and importer</p>
-        <ul>
-          {!live && <li className="draft">Draft preview</li>}
-          <li><Link href="/faqs/">FAQs</Link></li>
-        </ul>
-      </div></div>
       <Header mark={<Icon name="tooth" />} />
       <div className="info"><div className="wrap"><ContactList /></div></div>
       <main id="main">{children}</main>
@@ -45,7 +38,7 @@ export default function Layout({ children }) {
           <div><h2>Legal</h2><Link href="/privacy/">Privacy Policy</Link><Link href="/cookies/">Cookie Policy</Link><Link href="/terms/">Terms of Supply</Link><CookieSettings /></div>
           <div><h2>Registered office</h2><p><Fact k="registeredOffice" /></p></div>
         </div>
-        <p className="legal"><Fact k="companyName" /> Company number: <Fact k="companyNumber" /></p>
+        <p className="legal">{!live && <strong>Draft preview. </strong>}<Fact k="companyName" /> Company number: <Fact k="companyNumber" /></p>
       </div></footer>
       <Floating />
       <Reveal />
