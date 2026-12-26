@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 // Wording from the brief. Slides change only when the visitor asks: no autoplay.
 const SLIDES = [
-  { img: 'technician', label: 'For UK dental practices', title: 'Made to Your Prescription', text: 'Every restoration is custom-made for your patient, based on your written prescription.' },
+  { img: 'patient', label: 'For UK dental practices', title: 'Made to Your Prescription', text: 'Every restoration is custom-made for your patient, based on your written prescription.' },
   { img: 'prosthetics', label: 'Quality-controlled production', title: 'Checked Before It Reaches You', text: 'Each case goes through quality checks and comes with its records, so you know what was made and how.' },
   { img: 'crown', label: 'UK Responsible Person and importer', title: 'UK-Based Support', text: 'Tareez is a UK company. We handle your questions, complaints and any recalls.' },
 ]

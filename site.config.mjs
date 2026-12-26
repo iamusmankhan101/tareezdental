@@ -46,10 +46,11 @@ export default {
   },
 
   // cleared: true only for photos you own or have licensed
-  // Both are AI-made illustrations: keep the technician off About and Our Laboratory, where it would pass for the real team
+  // All are AI-made illustrations: keep the technician off About and Our Laboratory, where it would pass for the real team
   photos: {
     dentures: { file: 'prosthetics.jpg', w: 1672, h: 941, cleared: false, alt: 'A ceramic bridge and an implant-supported denture on marble stands' },
     lab: { file: 'technician.jpg', w: 1672, h: 941, cleared: false, alt: 'A dental technician finishing a dental model at a workbench' },
+    patient: { file: 'hero/patient.webp', w: 1387, h: 1463, cleared: false, alt: '' }, // Home banner
   },
 
   // confirmed: true only once the laboratory AND the regulatory assessment for that family are settled.

@@ -24,7 +24,11 @@ assert.equal(without(c => { c.signOff[Object.keys(c.signOff)[0]] = false }).leng
 // Only the brief's nine colours may appear in the stylesheet
 const css = (await import('node:fs')).readFileSync(new URL('./app/globals.css', import.meta.url), 'utf8').replace(/url\([^)]*\)/g, '')
 const palette = ['#0B2545', '#0F766E', '#C9A227', '#FFFFFF', '#FFF', '#EEF5F7', '#1F2933', '#5B6B7B', '#1E8E5A', '#B42318']
-for (const hex of css.match(/#[0-9a-f]{3,8}\b/gi)) assert(palette.includes(hex.toUpperCase()), `${hex} is not in the brief's palette`)
+// Header, contact strip and Home banner only, at the owner's request: named once, used nowhere else
+const banner = ['#5B63B7', '#4C6FB9', '#3F78BA', '#1FB5C9', '#4352B5', '#07808F', '#F8F8F8']
+for (const hex of banner) assert.equal(css.split(hex).length, 2, `${hex} must appear once`)
+for (const rule of css.split('}')) if (/var\(--(violet|blue|sky|cyan|indigo|lagoon|strip)\)/.test(rule)) assert.match(rule, /header|nav a|\.info|\.hero/, `banner colour used elsewhere: ${rule}`)
+for (const hex of css.match(/#[0-9a-f]{3,8}\b/gi)) assert([...palette, ...banner].includes(hex.toUpperCase()), `${hex} is not in the brief's palette`)
 for (const rgb of css.match(/rgba?\([^)]*\)/g)) assert(rgb.startsWith('rgba(11,37,69,'), `${rgb} is not see-through navy`)
 // Only the brief's two fonts
 assert.deepEqual([...new Set([...css.matchAll(/font-family:("?[\w ]+"?);/g)].map(m => m[1].replaceAll('"', '')))].sort(), ['Montserrat', 'Open Sans'])
