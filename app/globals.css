@@ -5,13 +5,11 @@
 @font-face{font-family:Montserrat;font-style:italic;font-weight:500;font-display:swap;src:url(./fonts/montserrat-500-italic.woff2) format("woff2")}
 @font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(./fonts/open-sans-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Open Sans";font-weight:600;font-display:swap;src:url(./fonts/open-sans-600-normal.woff2) format("woff2")}
-/* The brief's nine colours, exactly. Add no other shades outside the header and banner (below): only see-through navy is allowed, for shadows and photo overlays.
+/* The brief's nine colours, exactly. Add no other shades: only see-through navy is allowed, for shadows and photo overlays.
    Teal: links, icons, secondary buttons, highlights. Gold: underlines, badges, divider lines, never text. */
 :root{--heading:Montserrat,system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif;
   --navy:#0B2545;--teal:#0F766E;--gold:#C9A227;--white:#FFFFFF;--mist:#EEF5F7;--ink:#1F2933;--muted:#5B6B7B;--good:#1E8E5A;--bad:#B42318;
   --shadow:0 2px 4px rgba(11,37,69,.05),0 10px 24px rgba(11,37,69,.08)}
-/* Header, contact strip and Home banner only: colours from the reference design, at the owner's request */
-:root{--violet:#5B63B7;--blue:#4C6FB9;--sky:#3F78BA;--cyan:#1FB5C9;--indigo:#4352B5;--lagoon:#07808F;--strip:#F8F8F8}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:136px;-webkit-text-size-adjust:100%}
@@ -46,10 +44,9 @@ img{display:block;max-width:100%;height:auto}
 .btn.line{background:#fff;color:var(--teal);border-color:var(--teal)}
 .btn.line:hover{background:var(--teal);color:#fff}
 /* On navy, the main button turns white and the secondary one is solid teal */
-:is(.page-head,.dark,.solid,footer) .btn{background:#fff;color:var(--navy);border-color:#fff}
-:is(.page-head,.dark,.solid,footer) .btn:hover{background:var(--mist);border-color:var(--mist)}
-.hero .btn.light{border-color:#fff}
-.hero .btn.light:not(:hover){background:none}
+:is(.hero,.page-head,.dark,.solid,footer) .btn{background:#fff;color:var(--navy);border-color:#fff}
+:is(.hero,.page-head,.dark,.solid,footer) .btn:hover{background:var(--mist);border-color:var(--mist)}
+.hero .btn.light:not(:hover){background:none;color:#fff}
 :is(.hero,.page-head,.dark,.solid) :is(h1,h2,h3){color:#fff}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
 .sticky{display:none}
@@ -64,30 +61,28 @@ header .logo{gap:.6rem;color:var(--navy);font-size:2rem;line-height:1;letter-spa
 header .logo span{width:auto;height:auto;background:none}
 header .logo .icon{width:54px;height:54px;stroke-width:3}
 .logo small{display:block;margin-top:.3rem;font-style:italic;font-weight:500;font-size:.75rem;letter-spacing:0;text-transform:none;text-align:right;color:var(--teal)}
-header .logo small{color:var(--lagoon)}
-:is(header,.hero) .btn{background:var(--indigo);color:#fff;border-color:var(--indigo);border-radius:2px;font:500 .78rem/1.25 var(--heading);letter-spacing:.05em;text-transform:uppercase}
-:is(header,.hero) .btn:hover{background:#fff;color:var(--indigo)}
+:is(header,.hero) .btn{border-radius:2px;font:500 .78rem/1.25 var(--heading);letter-spacing:.05em;text-transform:uppercase}
 header .btn{padding:.95rem 1.1rem}
 .hero .btn{padding:1.2rem 2.2rem;font-size:.875rem}
 .logo{display:flex;align-items:center;gap:.65rem;font-family:var(--heading);font-weight:600;font-size:1.25rem;letter-spacing:-.01em;color:#fff;text-decoration:none}
 .logo span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fff;color:var(--teal)}
 nav{display:flex;margin-left:auto}
 nav a{color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.05em;font:500 .78rem/1.4 var(--heading);padding:.85rem .55rem;border-radius:2px;white-space:nowrap;transition:background-color .2s,color .2s}
-nav a:hover{color:var(--lagoon)}
-nav a[aria-current]{background:var(--lagoon);color:#fff}
+nav a:hover{color:var(--teal)}
+nav a[aria-current]{background:var(--teal);color:#fff}
 .menu{display:none}
 /* The label beside it already names the gap */
 .contact-list .tbc span{display:none}
 /* Contact strip under the menu */
-.info{background:var(--strip);border-top:1px solid var(--mist);padding:1.9rem 0;color:var(--muted)}
+.info{background:var(--mist);padding:1.9rem 0;color:var(--muted)}
 .info .contact-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
 .info .contact-list li{gap:.85rem;font-size:.875rem;line-height:1.45}
-.info .contact-list div>span{font:500 1.05rem/1.4 var(--heading);letter-spacing:.02em;color:var(--muted)}
+.info .contact-list div>span{font:500 1.05rem/1.4 var(--heading);letter-spacing:.02em;color:var(--navy)}
 .info strong{font-weight:400;overflow-wrap:anywhere}
 .info strong a{color:inherit;text-decoration:none}
 .info strong a:hover{text-decoration:underline}
 .info .tbc{padding:0;background:none;box-shadow:none;color:var(--muted);font-size:1em}
-.info .disc{width:60px;height:60px;border-radius:2px;background:#fff;border:1px solid var(--mist);color:var(--cyan)}
+.info .disc{width:60px;height:60px;border-radius:2px;background:#fff;color:var(--teal)}
 .info .disc .icon{width:28px;height:28px}
 
 .photo{margin:0;position:relative}
@@ -97,8 +92,8 @@ nav a[aria-current]{background:var(--lagoon);color:#fff}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.5) 0%,rgba(11,37,69,.62) 45%,rgba(11,37,69,.94) 100%)}
 .hero,.page-head{position:relative;isolation:isolate;background:var(--navy);color:#fff}
 .page-head{display:flex;align-items:flex-end}
-/* Home banner: violet to turquoise, faint hexagons, a cut-out picture on the right, pointer at the bottom */
-.hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='560' fill='white' stroke='white' stroke-opacity='.12'%3E%3Cpath opacity='.05' d='M120 60l52 30v60l-52 30-52-30V90zM430 300l78 45v90l-78 45-78-45v-90zM660 40l35 20v40l-35 20-35-20V60z'/%3E%3Cpath opacity='.04' d='M250 390l61 35v70l-61 35-61-35v-70zM610 180l87 50v100l-87 50-87-50V230zM330 60l26 15v30l-26 15-26-15V75z'/%3E%3C/svg%3E"),linear-gradient(var(--tilt,75deg),var(--violet),var(--blue) 18%,var(--sky) 52%,var(--cyan) 88%) var(--blue)}
+/* Home banner: navy to teal, faint hexagons, a cut-out picture on the right, pointer at the bottom */
+.hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='560' fill='white' stroke='white' stroke-opacity='.12'%3E%3Cpath opacity='.05' d='M120 60l52 30v60l-52 30-52-30V90zM430 300l78 45v90l-78 45-78-45v-90zM660 40l35 20v40l-35 20-35-20V60z'/%3E%3Cpath opacity='.04' d='M250 390l61 35v70l-61 35-61-35v-70zM610 180l87 50v100l-87 50-87-50V230zM330 60l26 15v30l-26 15-26-15V75z'/%3E%3C/svg%3E"),linear-gradient(var(--tilt,75deg),var(--navy) 25%,var(--teal) 90%) var(--navy)}
 .slide{position:relative;display:flex;align-items:center;min-height:640px;padding:4rem 0;overflow:hidden}
 .slide .wrap{width:min(1200px,100% - 7.5rem)}
 .slide .wrap>*{position:relative;z-index:1;max-width:min(34rem,43vw)}
@@ -116,7 +111,7 @@ nav a[aria-current]{background:var(--lagoon);color:#fff}
 .prev{left:max(.25rem,50% - 690px)}
 .next{right:max(.25rem,50% - 690px)}
 .next::before{left:0;transform:rotate(135deg)}
-.hero::after{content:"";position:absolute;z-index:1;left:50%;top:calc(100% - 1px);width:60px;height:30px;margin-left:-30px;background:var(--sky);clip-path:polygon(0 0,100% 0,50% 100%)}
+.hero::after{content:"";position:absolute;z-index:1;left:50%;top:calc(100% - 1px);width:60px;height:30px;margin-left:-30px;background:color-mix(in srgb,var(--navy) 60%,var(--teal));clip-path:polygon(0 0,100% 0,50% 100%)}
 .ticks{list-style:none;padding:0;margin:0}
 .ticks li{position:relative;padding-left:2rem;margin:0}
 .ticks li+li{margin-top:.7rem}
@@ -299,7 +294,7 @@ footer h2{color:#fff;font-size:.9375rem;font-weight:600;letter-spacing:0;margin-
   /* Banner stacks: words first, picture below */
   .slide{flex-direction:column;align-items:stretch;min-height:0;padding:3rem 0 0}
   .hero{--tilt:165deg}
-  .hero::after{background:var(--cyan)}
+  .hero::after{background:var(--teal)}
   .slide .wrap{width:min(1200px,100% - 2.5rem)}
   .slide .wrap>*,.slide .wrap>:is(h1,h2){max-width:42rem}
   .slide .shot{position:static;translate:none;align-self:center;margin-top:2rem}
