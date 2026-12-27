@@ -8,8 +8,8 @@ import { live, siteUrl } from '../lib/site.mjs'
 import './globals.css'
 
 export const metadata = {
-  title: { default: 'Tareez | Custom-made dental prosthetics for UK practices', template: '%s | Tareez' },
-  description: 'Tareez supplies UK dental practices with custom-made dental prosthetics, and acts as UK Responsible Person and importer.',
+  title: { default: 'Tareez Dental Solutions Ltd | Custom-made dental prosthetics for UK practices', template: '%s | Tareez' },
+  description: 'Tareez Dental Solutions Ltd supplies UK dental practices with custom-made dental prosthetics, and acts as UK Responsible Person and importer.',
   ...(live ? { metadataBase: new URL(siteUrl), alternates: { canonical: './' } } : { robots: { index: false } }),
 }
 export const viewport = { themeColor: '#0B2545' }

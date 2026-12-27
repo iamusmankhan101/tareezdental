@@ -5,7 +5,7 @@ export const metadata = { title: 'How it works', description: 'Five steps from y
 export default function HowItWorks() {
   return <>
     <PageHead title="How It Works" photo="lab">You take the first step. We handle the rest and keep you informed.</PageHead>
-    <section className="band"><div className="wrap"><Steps /></div></section>
+    <section className="band"><div className="wrap"><Steps detailed /></div></section>
     <Rows>
       <Row title="What to send">
         <ul>

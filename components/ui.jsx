@@ -13,7 +13,7 @@ export const hasOptional = k => optional[k] != null || !live
 export const Optional = ({ k }) => hasOptional(k) ? <p>{optional[k] ?? <Tbc>{LABELS[k]}</Tbc>}</p> : null
 
 export const Phone = () => facts.phone ? <a href={`tel:${facts.phone.replace(/[^+\d]/g, '')}`}>{facts.phone}</a> : <Fact k="phone" />
-export const Email = ({ k = 'email' }) => facts[k] ? <a href={`mailto:${facts[k]}`}>{facts[k]}</a> : <Fact k={k} />
+export const Email = ({ k = 'email' }) => facts[k] ? <a href={`mailto:${facts[k]}`}>{facts[k].split('@')[0]}<wbr />@{facts[k].split('@')[1]}</a> : <Fact k={k} />
 
 export const QuoteLink = ({ className = 'btn', product }) => <Link className={className} href={product ? `/contact/?product=${product}` : '/contact/'}>Request a Quote</Link>
 
@@ -79,19 +79,20 @@ export const ProductRows = () => (
   </ol>
 )
 
+// Icon, title, short line for Home, full explanation for the How It Works page
 const STEPS = [
-  ['prescription', 'Send prescription', 'With your scan or impression.'],
-  ['check', 'We confirm the case', 'And the timeline.'],
-  ['tooth', 'Lab designs and makes', 'Custom-made for your patient.'],
-  ['trace', 'Quality check', 'With documents.'],
-  ['truck', 'Delivered to you', 'Plus UK support.'],
+  ['prescription', 'Send prescription', 'With your scan or impression.', 'Send your written prescription with a digital scan or a physical impression. The full list of what to send is below.'],
+  ['check', 'We confirm the case', 'And the timeline.', 'We go through what you have sent, ask about anything that is unclear, and confirm the timeline before work starts.'],
+  ['tooth', 'Lab designs and makes', 'Custom-made for your patient.', 'Our partner laboratory in Pakistan designs the device from your prescription and makes it for that one patient.'],
+  ['trace', 'Quality check', 'With documents.', 'The finished device is checked against your prescription, and its documents are prepared so the case can be traced.'],
+  ['truck', 'Delivered to you', 'Plus UK support.', 'We import the work and deliver it to your practice. If you have a question or a problem afterwards, you contact us in the UK.'],
 ]
-export const Steps = () => (
+export const Steps = ({ detailed }) => (
   <ol className="steps">
-    {STEPS.map(([icon, title, text], i) => (
+    {STEPS.map(([icon, title, short, full], i) => (
       <li key={title}>
         <div className="top"><span className="num">Step {i + 1}</span><span className="disc"><Icon name={icon} /></span></div>
-        <h3>{title}</h3><p>{text}{i === 0 && <strong> The only step you take.</strong>}</p>
+        <h3>{title}</h3><p>{detailed ? full : short}{i === 0 && <strong> The only step you take.</strong>}</p>
       </li>
     ))}
   </ol>

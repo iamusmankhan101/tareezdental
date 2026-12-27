@@ -5,12 +5,12 @@ export default {
   // Required before launch
   facts: {
     siteUrl: null,            // 'https://www.example.co.uk'
-    companyName: null,        // registered name, exactly as at Companies House
-    companyNumber: null,
-    registeredOffice: null,
+    companyName: 'Tareez Dental Solutions Ltd', // registered name, exactly as at Companies House
+    companyNumber: '17373209',
+    registeredOffice: 'Unit 1, Brookfield Road, Hinckley, Leicestershire, LE10\u00a02LL',
     icoNumber: null,          // reference from the ICO data protection fee register
     phone: null,
-    email: null,
+    email: 'tareezdentalsolutions@gmail.com',
     openingHours: null,       // 'Monday to Friday, 9am to 5pm'
     regulatoryEmail: null,
     formEndpoint: null,       // URL that receives the quote form (POST, multipart)

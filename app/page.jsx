@@ -5,10 +5,10 @@ import { ContactList, Faqs, ProductRail, Quote, QuoteLink, SectionHead, Steps } 
 
 // Wording from the brief. "Quality checks" still needs the laboratory's confirmation (qualityChecks blocks launch until then).
 const WHY = [
-  ['prescription', 'Made to your prescription', 'Every restoration is custom-made for your patient, based on your written prescription.'],
-  ['check', 'Quality-controlled production', 'Each case goes through quality checks before it reaches you.'],
-  ['support', 'UK-based responsibility and support', 'Tareez is a UK company. We act as the UK Responsible Person and importer, and we handle your questions, complaints and any recalls.'],
-  ['trace', 'Clear, traceable documentation', 'Every case comes with its records, so you know what was made and how.'],
+  ['prescription', 'Made to your prescription', 'You set the shade, material and design. The laboratory follows your instructions.'],
+  ['check', 'Quality-controlled production', 'Finished work is checked against what you asked for.'],
+  ['support', 'UK-based responsibility and support', 'Questions or problems? You speak to us in the UK.'],
+  ['trace', 'Clear, traceable documentation', 'Clear case records for product traceability.'],
   ['truck', 'A simple ordering process', 'Send your prescription and scan or impression. We confirm the case and timeline, and the finished work is delivered to your practice.'],
 ]
 
