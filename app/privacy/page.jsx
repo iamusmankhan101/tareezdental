@@ -21,7 +21,7 @@ export default function Privacy() {
         </ul>
         <p>We rely on steps taken before or under a contract, our legal obligations, and our legitimate interest in answering business enquiries.</p>
       </Row>
-      <Row title="Who receives it"><p>Our partner laboratory in Pakistan, couriers, and companies that provide our IT services. Each receives only what it needs.</p></Row>
+      <Row title="Who receives it"><p>Our partner laboratory in Pakistan, couriers, and companies that provide our IT services. Each receives only what it needs.</p><p>Quote requests sent from this website are delivered to us by FormSubmit, which keeps a copy for 30 days. Google provides our email.</p></Row>
       <Row title="Transfers outside the UK"><p>Our laboratory is in Pakistan, so some data leaves the UK.</p><p><Fact k="transferSafeguard" /></p></Row>
       <Row title="How long we keep it"><p><Fact k="retentionPeriod" /></p></Row>
       <Row title="Your rights">

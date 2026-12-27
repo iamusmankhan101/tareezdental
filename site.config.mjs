@@ -13,7 +13,7 @@ export default {
     email: 'tareezdentalsolutions@gmail.com',
     openingHours: null,       // 'Monday to Friday, 9am to 5pm'
     regulatoryEmail: null,
-    formEndpoint: null,       // URL that receives the quote form (POST, multipart)
+    formEndpoint: 'https://formsubmit.co/ajax/tareezdentalsolutions@gmail.com', // FormSubmit emails each request; its first message needs confirming in the inbox
     // Drafted from the brief; needs the owner's approval (see signOff)
     companyStory: 'Tareez was set up to be a supplier that UK dental practices can trust for custom-made prosthetics. A partner laboratory in Pakistan makes the work. Tareez is the UK company that imports it, acts as UK Responsible Person and answers for it.',
     ukTeam: 'Our UK team is your point of contact from the first quote to after delivery.', // add names and roles here if you want them shown

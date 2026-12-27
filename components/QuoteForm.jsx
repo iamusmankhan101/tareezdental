@@ -47,7 +47,8 @@ export default function QuoteForm({ short = false, endpoint, products }) {
     setSending(true)
     try {
       const r = await fetch(endpoint, { method: 'POST', body: new FormData(form.current), headers: { Accept: 'application/json' } })
-      if (!r.ok) throw new Error(r.status)
+      // FormSubmit can answer 200 with success "false", e.g. before the address is confirmed
+      if (!r.ok || String((await r.json()).success) !== 'true') throw new Error(r.status)
       form.current.reset()
       setStatus({ text: 'Thank you. Your request has been sent.', kind: 'good' })
     } catch {
@@ -64,8 +65,12 @@ export default function QuoteForm({ short = false, endpoint, products }) {
   const input = (name, label, props) => <div className="field"><label htmlFor={name}>{label}</label><input {...attrs(name)} {...props} />{error(name)}</div>
 
   return (
-    <form className="quote" ref={form} method="post" encType="multipart/form-data" action={endpoint ?? undefined} noValidate onSubmit={submit} onChange={recheck}>
+    <form className="quote" ref={form} method="post" encType="multipart/form-data" action={endpoint?.replace('/ajax/', '/')} noValidate onSubmit={submit} onChange={recheck}>
       <h3>Send us the details</h3>
+      <input type="hidden" name="_subject" value="Quote request from the Tareez website" />
+      <input type="hidden" name="_template" value="table" />
+      {/* Trap for spam bots: people never see it */}
+      <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {!endpoint && <p className="note">To be confirmed: quote form destination. This form cannot send yet.</p>}
       <div className="pair">
         {input('name', 'Your name', { type: 'text', required: true, autoComplete: 'name' })}
