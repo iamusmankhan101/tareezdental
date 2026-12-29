@@ -11,7 +11,7 @@ export default {
     icoNumber: null,          // reference from the ICO data protection fee register
     phone: '+44 7854 942883',
     email: 'tareezdentalsolutions@gmail.com',
-    openingHours: null,       // 'Monday to Friday, 9am to 5pm'
+    openingHours: 'Monday to Friday, 9am to 6pm',
     regulatoryEmail: null,
     formEndpoint: 'https://wa.me/447854942883', // country code, digits only: the quote form opens WhatsApp with the request filled in
     // Drafted from the brief; needs the owner's approval (see signOff)
