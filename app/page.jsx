@@ -41,7 +41,7 @@ export default function Home() {
     <Faqs />
 
     <section className="band tint"><div className="wrap ask">
-      <div><SectionHead title="Ready to" em="work with us?">Tell us what you need and we will reply with a quote. For attachments, use the <Link href="/contact/">full quote form</Link>.</SectionHead><ContactList /></div>
+      <div><SectionHead title="Ready to" em="work with us?">Tell us what you need and we will reply with a quote.</SectionHead><ContactList /></div>
       <Quote short />
     </div></section>
   </>

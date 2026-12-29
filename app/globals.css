@@ -238,6 +238,7 @@ textarea{resize:vertical}
 .consent .err{grid-column:2}
 .quote .btn{width:100%}
 .status{margin-top:1rem;font-weight:600}
+.hint+.consent{margin-top:1.1rem}
 /* Large on purpose: this green passes AA on white only at 24px and up */
 .status.good{color:var(--good);font-size:1.5rem;line-height:1.3}
 .status.bad{color:var(--bad)}

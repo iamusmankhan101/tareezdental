@@ -9,11 +9,11 @@ export default {
     companyNumber: '17373209',
     registeredOffice: 'Unit 1, Brookfield Road, Hinckley, Leicestershire, LE10\u00a02LL',
     icoNumber: null,          // reference from the ICO data protection fee register
-    phone: null,
+    phone: '+44 7854 942883',
     email: 'tareezdentalsolutions@gmail.com',
     openingHours: null,       // 'Monday to Friday, 9am to 5pm'
     regulatoryEmail: null,
-    formEndpoint: 'https://formsubmit.co/ajax/tareezdentalsolutions@gmail.com', // FormSubmit emails each request; its first message needs confirming in the inbox
+    formEndpoint: 'https://wa.me/447854942883', // country code, digits only: the quote form opens WhatsApp with the request filled in
     // Drafted from the brief; needs the owner's approval (see signOff)
     companyStory: 'Tareez was set up to be a supplier that UK dental practices can trust for custom-made prosthetics. A partner laboratory in Pakistan makes the work. Tareez is the UK company that imports it, acts as UK Responsible Person and answers for it.',
     ukTeam: 'Our UK team is your point of contact from the first quote to after delivery.', // add names and roles here if you want them shown
